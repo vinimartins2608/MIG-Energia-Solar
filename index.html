@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M&amp;G Energia Solar | Instalação de energia solar em Manaus</title>
-<meta name="description" content="Reduza sua conta de luz com energia solar. Projeto, instalação e orçamento grátis pelo WhatsApp.">
+<meta name="description" content="Reduza sua conta de luz com energia solar. Projeto, instalação e orçamento grátis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <meta name="google-site-verification" content="sXj9KqxTgflQol6EkktEzSHLfDTFgHAFV-woadRGpCE" />
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -292,6 +292,37 @@ footer a{color:var(--sun)}
 .hlogo{display:grid;place-items:center}
 .hero-logo{width:min(540px,100%);height:auto;margin:0;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hlogo{order:-1}.hero-logo{width:min(330px,80vw)}}
+
+/* ===== Assistente de orçamento (chat) ===== */
+.bot-fab{position:fixed;right:20px;bottom:20px;z-index:65;display:flex;align-items:center;gap:.55rem;border:0;cursor:pointer;padding:.8rem 1.2rem;border-radius:999px;background:linear-gradient(135deg,var(--sun),var(--sun-2));color:#2a1800;font:700 .95rem var(--font-body);box-shadow:0 8px 24px rgba(255,150,0,.4);transition:transform .25s}
+.bot-fab:hover{transform:translateY(-3px)}
+.bot-fab i{width:10px;height:10px;border-radius:50%;background:#1fb855;box-shadow:0 0 0 0 rgba(31,184,85,.6);animation:ring2 2s infinite}
+@keyframes ring2{70%{box-shadow:0 0 0 10px rgba(31,184,85,0)}100%{box-shadow:0 0 0 0 rgba(31,184,85,0)}}
+.bot{position:fixed;right:20px;bottom:96px;z-index:70;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100svh - 120px));display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);transform-origin:bottom right;animation:botIn .45s cubic-bezier(.2,.8,.2,1)}
+.bot[hidden]{display:none}
+@keyframes botIn{from{opacity:0;transform:translateY(24px) scale(.94)}}
+.bot-h{position:relative;display:flex;align-items:center;gap:.8rem;padding:1rem 1.1rem 1.1rem;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff}
+.bot-h b{display:block;font-family:var(--font-title)}.bot-h small{color:#b5cce3}
+.bot-h button{margin-left:auto;background:rgba(255,255,255,.14);border:0;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem}
+.av{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3b0,var(--sun) 45%,var(--sun-2));box-shadow:0 0 0 4px rgba(255,179,0,.25)}
+.prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.15)}.prog u{display:block;height:100%;width:0;background:var(--sun);transition:width .5s}
+.bot-b{flex:1;overflow-y:auto;padding:1rem;background:var(--sky);scroll-behavior:smooth}
+.m{max-width:86%;padding:.65rem .95rem;border-radius:16px;margin:.45rem 0;line-height:1.45;font-size:.95rem;white-space:pre-line;animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.m.b{background:#fff;border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(12,42,74,.08)}
+.m.u{background:var(--navy);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.dots{display:inline-flex;gap:4px;padding:.2rem 0}.dots i{width:7px;height:7px;border-radius:50%;background:#8aa0b6;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{40%{transform:translateY(-5px);background:var(--navy)}}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 .3rem;animation:pop .35s both}
+.opts button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:.5rem .95rem;font:600 .9rem var(--font-body);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.opts button:hover{background:var(--sun);border-color:var(--sun);color:#2a1800;transform:translateY(-2px)}
+.opts .wa{background:var(--wa);border-color:var(--wa);color:#fff;text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;padding:.7rem 1.2rem;font-weight:700}
+.bot-f{display:flex;gap:.5rem;padding:.7rem;background:#fff;border-top:1px solid #e1e9f0}
+.bot-f[hidden]{display:none}
+.bot-f input{flex:1;border:2px solid #d3deea;border-radius:999px;padding:.65rem 1rem;font:1rem var(--font-body);outline:none}.bot-f input:focus{border-color:var(--sun-2)}
+.bot-f button{border:0;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;padding:0 1.1rem;cursor:pointer}
+.bot-n{font-size:.72rem;color:#7a8da1;text-align:center;padding:.4rem .8rem .6rem;background:#fff}
+@media(max-width:520px){.bot{right:8px;left:8px;bottom:8px;width:auto;height:calc(100svh - 16px);border-radius:18px}.bot-fab{right:14px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -348,9 +379,7 @@ footer a{color:var(--sun)}
     <div class="hcopy"><h1>Sua conta de luz pode cair até 90%.</h1>
     <p>A M&amp;G Energia Solar projeta e instala o sistema fotovoltaico ideal para sua casa, comércio ou empresa. O sol de Manaus trabalha por você.</p>
     <div class="cta">
-      <a class="btn btn-wa" data-wa="Olá! Quero um orçamento de energia solar.">
-        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>
-        Pedir orçamento no WhatsApp
+      <a class="btn btn-wa" data-wa="Olá! Quero um orçamento de energia solar.">Pedir orçamento
       </a>
       <a class="btn btn-ghost" href="#economia">Simular economia</a>
     </div>
@@ -496,33 +525,36 @@ footer a{color:var(--sun)}
   <div class="wrap">
     <h2 class="reveal">Comece a economizar com o sol.</h2>
     <p class="reveal">Fale agora com Roberto Martins, gestor comercial da M&amp;G Energia Solar.</p>
-    <a class="btn btn-wa reveal" data-wa="Olá, Roberto! Quero um orçamento de energia solar.">Chamar no WhatsApp</a>
+    <a class="btn btn-wa reveal" data-wa="Olá, Roberto! Quero um orçamento de energia solar.">Pedir meu orçamento</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <p><b>M&amp;G Energia Solar</b> · Instalações de energia solar</p>
-    <p>Roberto Martins, Gestor Comercial · <a data-wa="Olá! Vim pelo site.">(92) 98108-3394</a></p>
+    <p>Roberto Martins, Gestor Comercial · <a data-wa="Vim pelo rodapé do site">Peça seu orçamento</a></p>
     <p>Instagram: <a href="https://instagram.com/m_i_g_enrgia_solar" target="_blank" rel="noopener">@m_i_g_enrgia_solar</a></p>
   </div>
 </footer>
 
+<button type="button" class="bot-fab" id="botFab" aria-label="Abrir assistente de orçamento"><i></i>Orçamento rápido</button>
+<div class="bot" id="bot" role="dialog" aria-label="Assistente M&amp;G Energia Solar" hidden>
+  <div class="bot-h"><span class="av"></span><div><b>Assistente M&amp;G</b><small>Pré-atendimento em 1 minuto</small></div><button type="button" id="botX" aria-label="Fechar">✕</button><span class="prog"><u id="botP"></u></span></div>
+  <div class="bot-b" id="botB" aria-live="polite"></div>
+  <form class="bot-f" id="botF" hidden><input id="botI" autocomplete="given-name" maxlength="60" placeholder="Digite seu nome..." aria-label="Sua resposta"><button type="submit">Enviar</button></form>
+  <p class="bot-n">Suas respostas só servem para montar seu orçamento e vão direto para o WhatsApp da M&amp;G.</p>
+</div>
 <!-- Botão flutuante -->
-<a class="wa-float" data-wa="Olá! Vim pelo site e quero um orçamento." aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>
-</a>
 
 <script>
 /* ========= CONFIG: número do WhatsApp (55 = Brasil, 92 = DDD) ========= */
-const WHATSAPP = "5592981083394";
+const WHATSAPP = atob("NTU5Mjk4MTA4MzM5NA=="); // só usado no fim do chat
 const wa = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
 // Todo elemento com data-wa vira link do WhatsApp
 document.querySelectorAll("[data-wa]").forEach(el => {
-  el.href = wa(el.dataset.wa);
-  el.target = "_blank";
-  el.rel = "noopener";
+  el.href = "#orcamento";
+  el.addEventListener("click", e => { e.preventDefault(); window.MGBot && MGBot.open(el.dataset.wa); });
 });
 
 
@@ -546,9 +578,10 @@ function calc(){
   document.getElementById("saveMonth").textContent = brl(save);
   document.getElementById("saveYear").textContent = brl(save * 12);
   document.getElementById("newBill").textContent = brl(v - save);
-  document.getElementById("calcWa").href = wa(`Olá! Minha conta de luz é cerca de ${brl(v)} por mês. Quero um orçamento de energia solar.`);
-  document.getElementById("calcWa").target = "_blank";
+  document.getElementById("calcWa").href = "#orcamento";
 }
+const band = v => v<=300?"Até R$ 300":v<=600?"R$ 300 a R$ 600":v<=1000?"R$ 600 a R$ 1.000":v<=3000?"R$ 1.000 a R$ 3.000":"Acima de R$ 3.000";
+document.getElementById("calcWa").addEventListener("click", e => { e.preventDefault(); window.MGBot && MGBot.open("Simulador de economia", {conta: band(+bill.value)}); });
 bill.addEventListener("input", calc);
 calc();
 
@@ -597,6 +630,55 @@ calc();
       main.style.opacity=0;setTimeout(()=>{main.src=btn.dataset.src;main.alt=btn.dataset.alt;main.style.opacity=1},220);
     }));
   });
+})();
+
+// ===== Assistente de orçamento (funil de perguntas) =====
+(function(){
+  const bot=document.getElementById("bot"),B=document.getElementById("botB"),F=document.getElementById("botF"),I=document.getElementById("botI"),P=document.getElementById("botP"),fab=document.getElementById("botFab");
+  const a={},pre={};let started=false;
+  const sv=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+  const Q=[
+    {k:"nome",ph:"Digite seu nome...",t:()=>"Olá! 👋 Eu sou o assistente da M&G Energia Solar. Em menos de 1 minuto eu monto o seu pré-atendimento para o orçamento.\n\nPara começar, qual é o seu nome?",input:true},
+    {k:"imovel",t:()=>`Prazer, ${a.nome}! Que tipo de imóvel você quer equipar com energia solar?`,o:["Residência","Comércio","Indústria","Propriedade rural"]},
+    {k:"telhado",t:()=>"E qual é o tipo de telhado?",o:["Cerâmico (telha de barro)","Fibrocimento","Metálico","Laje","Não sei"]},
+    {k:"medidas",input:true,ph:"Ex.: 8 x 12 (ou: não sei)",t:()=>"Qual a largura e o comprimento do telhado, em metros? Escreva do seu jeito, por exemplo: 8 x 12. Se não souber, pode digitar \"não sei\"."},
+    {k:"conta",cond:()=>!pre.conta,t:()=>"Quanto você paga de energia por mês, mais ou menos?",o:["Até R$ 300","R$ 300 a R$ 600","R$ 600 a R$ 1.000","R$ 1.000 a R$ 3.000","Acima de R$ 3.000"]},
+    {k:"invest",t:()=>"Qual valor você pensa em investir no sistema?",o:["Até R$ 15 mil","R$ 15 a 30 mil","R$ 30 a 60 mil","Acima de R$ 60 mil","Ainda não sei"]},
+    {k:"pagto",t:()=>"Como você prefere pagar?",o:["À vista","Financiado","Ainda não decidi"]},
+    {k:"credito",t:()=>"Uma pergunta importante: o seu nome está limpo, sem restrições no CPF?\nPode responder tranquilo: isso só ajuda a indicar a melhor forma de pagamento.",o:["Sim, está limpo","Tenho restrições","Prefiro não responder"]},
+    {k:"prazo",t:()=>"Quando você pretende instalar?",o:["O quanto antes","Em até 3 meses","Estou só pesquisando"]}
+  ];
+  const say=(txt,cls)=>{const d=document.createElement("div");d.className="m "+cls;d.textContent=txt;B.appendChild(d);B.scrollTop=B.scrollHeight;return d};
+  const typing=()=>{const d=document.createElement("div");d.className="m b";d.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';B.appendChild(d);B.scrollTop=B.scrollHeight;return d};
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  async function botSay(txt){const t=typing();await wait(550+Math.min(txt.length*8,700));t.remove();say(txt,"b")}
+  function options(list,cb){const w=document.createElement("div");w.className="opts";list.forEach(o=>{const b=document.createElement("button");b.type="button";b.textContent=o;b.onclick=()=>{w.remove();cb(o)};w.appendChild(b)});B.appendChild(w);B.scrollTop=B.scrollHeight}
+  const steps=()=>Q.filter(q=>!q.cond||q.cond());
+  async function ask(i){
+    const list=steps();P.style.width=Math.round(i/(list.length+1)*100)+"%";
+    if(i>=list.length)return finish();
+    const q=list[i];await botSay(q.t());
+    if(q.input){I.placeholder=q.ph||"";I.autocomplete=q.k==="nome"?"given-name":"off";F.hidden=false;I.focus();F.onsubmit=e=>{e.preventDefault();const v=I.value.trim().replace(/\s+/g," ").slice(0,40);if(!v)return;I.value="";F.hidden=true;a[q.k]=v;say(v,"u");ask(i+1)}}
+    else options(q.o,v=>{a[q.k]=v;say(v,"u");ask(i+1)});
+  }
+  async function finish(){
+    P.style.width="100%";
+    const mid=[200,450,800,2000,4000],bands=["Até R$ 300","R$ 300 a R$ 600","R$ 600 a R$ 1.000","R$ 1.000 a R$ 3.000","Acima de R$ 3.000"];
+    const ci=bands.indexOf(a.conta),eco=Math.round(mid[ci]*.9/10)*10;
+    const score=(ci>=2?1:0)+(a.prazo==="O quanto antes"?1:0)+(a.invest!=="Ainda não sei"?1:0);
+    const nivel=["baixo","médio","médio","alto"][score];
+    await botSay(`Perfeito, ${a.nome}! Com uma conta na faixa de ${a.conta}, a economia estimada pode chegar a cerca de R$ ${eco.toLocaleString("pt-BR")} por mês. É só uma estimativa: o valor real depende do projeto.`);
+    if(a.credito==="Tenho restrições")await botSay("Sem problema! Também existem formas de pagamento que podem funcionar para você. Nossa equipe vai te explicar as opções.");
+    await botSay("Agora é só tocar no botão abaixo. Você fala direto com o Roberto, nosso gestor comercial, e já vai com todas as suas respostas. 👇");
+    const msg=`Olá! Sou ${a.nome} e fiz o pré-atendimento no site da M&G.\n\n• Imóvel: ${a.imovel}\n• Telhado: ${a.telhado}\n• Medidas do telhado (largura x comprimento): ${a.medidas}\n• Conta de luz: ${a.conta}\n• Quer investir: ${a.invest}\n• Pagamento: ${a.pagto}`+(a.credito?`\n• Nome limpo (CPF sem restrições): ${a.credito}`:"")+`\n• Prazo: ${a.prazo}\n\nQuero meu orçamento!`;
+    const w=document.createElement("div");w.className="opts";const l=document.createElement("a");l.className="wa";l.href=wa(msg);l.target="_blank";l.rel="noopener";l.textContent="Enviar para o WhatsApp";w.appendChild(l);B.appendChild(w);B.scrollTop=B.scrollHeight;sv("botDone","1");
+  }
+  const open=()=>{bot.hidden=false;fab.style.display="none";if(!started){started=true;ask(0)}else if(!F.hidden)I.focus()};
+  const close=()=>{bot.hidden=true;fab.style.display="";sv("botSeen","1")};
+  window.MGBot={open:(assunto,p)=>{if(!started){if(p)Object.assign(pre,p),Object.assign(a,p);if(assunto)a.assunto=assunto}open()}};
+  fab.addEventListener("click",()=>MGBot.open());document.getElementById("botX").addEventListener("click",close);
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!bot.hidden)close()});
+  if(!sv("botSeen"))setTimeout(open,1800);
 })();
 </script>
 </body>
